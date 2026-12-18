@@ -26,7 +26,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate, onOpenBooking }) => 
               className="inline-flex items-center cursor-pointer rounded focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#C4DC3A]"
             >
               <img
-                src="/assets/aistudio/3_d915875e.png"
+                src="./assets/aistudio/3_d915875e.png"
                 alt="City Pooch"
                 className="h-11 w-auto object-contain"
               />

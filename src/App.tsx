@@ -26,32 +26,40 @@ const VALID_ROUTES: PageRoute[] = [
   '/contact',
 ];
 
-function parseRoute(pathname: string): PageRoute {
-  const normalized = pathname.replace(/\/+$/, '') || '/';
-  if (VALID_ROUTES.includes(normalized as PageRoute)) {
-    return normalized as PageRoute;
+function parseRouteFromLocation(): PageRoute {
+  if (typeof window === 'undefined') return '/';
+  const rawHash = window.location.hash.replace(/^#/, '');
+  const candidate = (rawHash || '/').replace(/\/+$/, '') || '/';
+  if (VALID_ROUTES.includes(candidate as PageRoute)) {
+    return candidate as PageRoute;
+  }
+  const pathNormalized = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (VALID_ROUTES.includes(pathNormalized as PageRoute)) {
+    return pathNormalized as PageRoute;
   }
   return '/';
 }
 
 export default function App() {
-  const [route, setRoute] = useState<PageRoute>(() =>
-    typeof window !== 'undefined' ? parseRoute(window.location.pathname) : '/'
-  );
+  const [route, setRoute] = useState<PageRoute>(() => parseRouteFromLocation());
   const [bookingOpen, setBookingOpen] = useState(false);
   const [preselectedService, setPreselectedService] = useState<string | undefined>(undefined);
 
   useEffect(() => {
-    const onPopState = () => {
-      setRoute(parseRoute(window.location.pathname));
+    const onHashOrPop = () => {
+      setRoute(parseRouteFromLocation());
     };
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
+    window.addEventListener('hashchange', onHashOrPop);
+    window.addEventListener('popstate', onHashOrPop);
+    return () => {
+      window.removeEventListener('hashchange', onHashOrPop);
+      window.removeEventListener('popstate', onHashOrPop);
+    };
   }, []);
 
   const navigate = (nextRoute: PageRoute) => {
     if (nextRoute !== route) {
-      window.history.pushState({}, '', nextRoute);
+      window.location.hash = nextRoute === '/' ? '' : nextRoute;
       setRoute(nextRoute);
     }
     window.scrollTo({ top: 0, behavior: 'smooth' });

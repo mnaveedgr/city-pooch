@@ -28,12 +28,12 @@ export const BUSINESS_INFO = {
 };
 
 export const SALON_IMAGES = {
-  heroGrooming: '/src/assets/images/hero_grooming_salon_1797612448502.jpg',
-  heroDental: '/src/assets/images/hero_dental_care_1797612450093.jpg',
-  heroSpa: '/src/assets/images/hero_coat_spa_1797612449881.jpg',
-  serviceStyling: '/src/assets/images/service_breed_styling_1797612448383.jpg',
-  serviceCat: '/src/assets/images/service_cat_grooming_1797612449515.jpg',
-  aboutStudio: '/src/assets/images/about_coral_way_studio_1797612451528.jpg',
+  heroGrooming: './src/assets/images/hero_grooming_salon_1797612448502.jpg',
+  heroDental: './src/assets/images/hero_dental_care_1797612450093.jpg',
+  heroSpa: './src/assets/images/hero_coat_spa_1797612449881.jpg',
+  serviceStyling: './src/assets/images/service_breed_styling_1797612448383.jpg',
+  serviceCat: './src/assets/images/service_cat_grooming_1797612449515.jpg',
+  aboutStudio: './src/assets/images/about_coral_way_studio_1797612451528.jpg',
 };
 
 export interface HeroSlide {

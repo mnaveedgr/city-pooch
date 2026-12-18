@@ -82,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           className="inline-flex items-center whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#D80076] rounded"
         >
           <img
-            src="/assets/aistudio/3_d915875e.png"
+            src="./assets/aistudio/3_d915875e.png"
             alt="City Pooch"
             className="h-9 md:h-11 w-auto object-contain"
           />
