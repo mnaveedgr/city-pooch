@@ -1,0 +1,6 @@
+{
+  "name": "City Pooch — Pet Grooming & Non-Anesthetic Teeth Cleaning",
+  "description": "City Pooch is a premier dog and cat grooming salon and non-anesthetic dental care studio located at 1686 Coral Way, Miami, FL. Call (305) 859-7829.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
